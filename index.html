@@ -1,129 +1,560 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Currículum</title>
+    <title id="page-title">José Rodrigo Díaz Titus | Portfolio &amp; CV</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --primary: #1e293b;
+            --accent: #0a66c2;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            background-color: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-main);
         }
 
         header {
-            background-color: #333;
-            color: white;
+            background-color: var(--primary);
+            color: #ffffff;
             text-align: center;
-            padding: 1em 0;
+            padding: 2.5rem 1rem 2rem;
+            position: relative;
         }
 
-        section {
-            max-width: 800px;
-            margin: 20px auto;
-            padding: 20px;
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        .lang-switcher {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: inline-flex;
+            background-color: rgba(255, 255, 255, 0.14);
+            border-radius: 20px;
+            padding: 3px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
         }
 
-        h1, h2 {
-            color: #333;
+        .lang-btn {
+            background: transparent;
+            color: #e2e8f0;
+            border: none;
+            padding: 0.3rem 0.75rem;
+            border-radius: 16px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
         }
 
-        .info {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 20px;
-        }
-
-        .info div {
-            flex: 1;
-            padding: 10px;
-            margin: 0 5px;
-            background-color: #f0f0f0;
-            border-radius: 6px;
+        .lang-btn.active {
+            background-color: #ffffff;
+            color: var(--primary);
         }
 
         .profile-pic {
-            width: 100px;
-            height: 100px;
+            width: 130px;
+            height: 130px;
             border-radius: 50%;
             object-fit: cover;
-            margin-right: 20px;
+            border: 4px solid #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            margin-bottom: 1rem;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .headline {
+            font-size: 1.05rem;
+            color: #cbd5e1;
+            max-width: 720px;
+            margin: 0 auto 1.2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .contact-links a {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.45rem 0.95rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: background-color 0.2s;
+        }
+
+        .contact-links a:hover {
+            background-color: var(--accent);
+        }
+
+        main {
+            max-width: 860px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.35rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .item {
+            margin-bottom: 1.35rem;
+        }
+
+        .item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item h3 {
+            color: var(--primary);
+            font-size: 1.08rem;
+        }
+
+        .meta {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+        }
+
+        ul {
+            padding-left: 1.25rem;
+            margin-top: 0.35rem;
+        }
+
+        li {
+            margin-bottom: 0.3rem;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.6rem;
+        }
+
+        .tag {
+            background-color: #e2e8f0;
+            color: var(--primary);
+            padding: 0.3rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .project-card {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent);
+            border-radius: 6px;
+            padding: 1rem 1.2rem;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            padding: 1rem 0 2rem;
         }
 
         @media screen and (max-width: 600px) {
-            .info {
-                flex-direction: column;
+            header {
+                padding-top: 3.5rem;
             }
-
-            .profile-pic {
-                margin-right: 0;
-                margin-bottom: 10px;
+            .lang-switcher {
+                top: 0.75rem;
+                right: 0.75rem;
+            }
+            header h1 {
+                font-size: 1.6rem;
+            }
+            section {
+                padding: 1.25rem;
             }
         }
     </style>
 </head>
 <body>
+
     <header>
-        <h1>Mi Currículum</h1>
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+            <button type="button" id="btn-en" class="lang-btn active" onclick="setLanguage('en')">EN</button>
+            <button type="button" id="btn-es" class="lang-btn" onclick="setLanguage('es')">ES</button>
+        </div>
+
+        <img class="profile-pic" src="Me.jpeg" alt="José Rodrigo Díaz Titus">
+        <h1>José Rodrigo Díaz Titus</h1>
+        <p class="headline" id="headline">
+            Bilingual Coach (C1 - Professional) &amp; Call Center Operations | Transitioning into QA, DB &amp; Web Development | Clinical Psychologist
+        </p>
+        <div class="contact-links">
+            <a href="mailto:rodrigodiaztitus@gmail.com">rodrigodiaztitus@gmail.com</a>
+            <a href="tel:+50255546456">(502) 5554-6456</a>
+            <a href="https://www.linkedin.com/in/rodrigo-diaz-titus" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/rodrigodiaztitus07" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
     </header>
 
-    <section>
-        <div style="text-align: center;">
-            <img class="profile-pic" src="Me.jpeg" alt="Foto de perfil">
-        </div>
-    </section>
+    <main>
+        <section>
+            <h2 id="sec-about">About Me</h2>
+            <p id="about-text">
+                Bilingual professional (Spanish native, English C1 - Professional) with over 10 years of experience in call center environments, combining training, team leadership, and call quality assurance. Currently pursuing a Technical Degree in Web Development &amp; Programming Languages with a focus on relational database management (MySQL), software development, and Java OOP.
+            </p>
+        </section>
 
-    <section>
-        <h2>Datos Personales</h2>
-        <div class="info">
-            <div>
-                <h3>Nombre</h3>
-                <p>José Rodrigo Díaz Titus</p>
+        <section>
+            <h2 id="sec-project">Featured Project</h2>
+            <div class="project-card">
+                <h3 id="proj-title">ControlPersonal – Relational Database System (MySQL)</h3>
+                <p class="meta" id="proj-meta">Academic Project | Relational Databases &amp; SQL</p>
+                <ul id="proj-bullets">
+                    <li>Designed and implemented a normalized relational database in MySQL to manage personnel records.</li>
+                    <li>Configured unique and standard indexes, granular user permissions, subqueries, and views to ensure data integrity and efficient querying.</li>
+                    <li>Built stored functions, stored procedures, and delete-auditing triggers to automate processes and maintain an audit trail.</li>
+                </ul>
+                <div class="skills-grid" id="proj-tags">
+                    <span class="tag">MySQL</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">Relational Databases</span>
+                </div>
             </div>
-            <div>
-                <h3>Correo Electrónico</h3>
-                <p>rodrigodiaztitus@gmail.com</p>
-            </div>
-            <div>
-                <h3>Teléfono</h3>
-                <p>(502) 5554-6456</p>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <section>
-        <h2>Experiencia Laboral</h2>
-        <div>
-            <h3>English Teacher and Product Trainer</h3>
-            <p>Empresa ABC - Ciudad, País | Fecha de inicio - Fecha de fin</p>
-            <ul>
-                <li>Logros y responsabilidades...</li>
-                <li>Más logros y responsabilidades...</li>
+        <section>
+            <h2 id="sec-exp">Work Experience</h2>
+
+            <div class="item">
+                <h3 id="exp1-title">English Coach &amp; Branch Advanced Team Lead</h3>
+                <p class="meta" id="exp1-meta">E4CC (English for Call Centers) – Guatemala City | Aug 2021 – Present</p>
+                <ul id="exp1-bullets">
+                    <li>Prepare students to succeed in the bilingual job market, strengthening English communication skills and job readiness.</li>
+                    <li>Lead and support the Advanced team, organize job fairs with call centers, and cover branch academic coordination.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <h3 id="exp2-title">Customer Service Representative</h3>
+                <p class="meta" id="exp2-meta">HCL Enterprise – Guatemala City (Remote) | Dec 2019 – Dec 2021</p>
+                <ul id="exp2-bullets">
+                    <li>Managed financial transactions, processed invoices, and maintained accurate accounting records.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <h3 id="exp3-title">Quality Analyst / Trainer / Recruitment</h3>
+                <p class="meta" id="exp3-meta">Advanced Call Center Technologies (ACT) – Guatemala City | Sep 2016 – Mar 2018</p>
+                <ul id="exp3-bullets">
+                    <li>Conducted call quality evaluations and monitored agent performance to ensure adherence to service standards.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <h3 id="exp4-title">Team Leader</h3>
+                <p class="meta" id="exp4-meta">TELUS Digital – Guatemala City | Sep 2014 – Sep 2016</p>
+                <ul id="exp4-bullets">
+                    <li>Managed a team of customer service representatives, monitoring daily performance and meeting productivity targets.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <h3 id="exp5-title">Clinical Psychology Intern | Social &amp; Educational Settings</h3>
+                <p class="meta" id="exp5-meta">PDH – Procuraduría de los Derechos Humanos | Jan 2014 – Dec 2014</p>
+                <ul id="exp5-bullets">
+                    <li>Supported case documentation, risk assessment, and accompaniment processes in sensitive contexts.</li>
+                    <li>Maintained strict confidentiality standards and adhered to institutional protocols.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="sec-edu">Education</h2>
+
+            <div class="item">
+                <h3 id="edu1-title">Technical Degree in Web Development &amp; Programming Languages</h3>
+                <p class="meta" id="edu1-meta">Universidad Galileo – Guatemala City | Jan 2026 – In Progress</p>
+                <p id="edu1-desc">Coursework focused on relational database management (MySQL), software development, and object-oriented programming (Java).</p>
+            </div>
+
+            <div class="item">
+                <h3 id="edu2-title">Bachelor’s Degree in Clinical Psychology</h3>
+                <p class="meta" id="edu2-meta">Universidad Rafael Landívar – Guatemala City | 2014</p>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="sec-certs">Licenses &amp; Certifications</h2>
+            <ul id="certs-list">
+                <li><strong>Fundamentos de Bases de Datos con MySQL</strong> – INTECAP (Jun 2025) | ID: 0520-CTI-2025</li>
+                <li><strong>EF SET English Certificate 76/100 (C2 Proficient)</strong> – EF SET (Mar 2025)</li>
+                <li><strong>Approaches to Psycho-Oncology and Palliative Care from a Cognitive-Behavioral Perspective</strong> – Centro de Terapia Cognitiva BALANCE (Oct 2020)</li>
             </ul>
-        </div>
+        </section>
 
-        <div>
-            <h3>Otro Trabajo</h3>
-            <p>Otra Empresa - Ciudad, País | Fecha de inicio - Fecha de fin</p>
-            <ul>
-                <li>Logros y responsabilidades...</li>
-                <li>Más logros y responsabilidades...</li>
-            </ul>
-        </div>
-    </section>
+        <section>
+            <h2 id="sec-skills">Skills</h2>
+            <div class="skills-grid" id="skills-list">
+                <span class="tag">MySQL</span>
+                <span class="tag">SQL</span>
+                <span class="tag">Relational Databases</span>
+                <span class="tag">Java (OOP)</span>
+                <span class="tag">HTML &amp; CSS</span>
+                <span class="tag">Quality Assurance (Call Monitoring)</span>
+                <span class="tag">Coaching &amp; Training</span>
+                <span class="tag">Team Leadership</span>
+                <span class="tag">English (C1 - Professional)</span>
+                <span class="tag">Spanish (Native)</span>
+            </div>
+        </section>
+    </main>
 
-    <section>
-        <h2>Educación</h2>
-        <div>
-            <h3>Técnico Universitario</h3>
-            <p>Universidad Galileo - Guatemala, Guatemala | Enero 2026</p>
-            <p>Técnico en Desarrollo de Software</p>
-        </div>
-    </section>
+    <footer>
+        <p id="footer-text">© 2026 José Rodrigo Díaz Titus · Guatemala City</p>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                pageTitle: "José Rodrigo Díaz Titus | Portfolio & CV",
+                headline: "Bilingual Coach (C1 - Professional) & Call Center Operations | Transitioning into QA, DB & Web Development | Clinical Psychologist",
+                secAbout: "About Me",
+                aboutText: "Bilingual professional (Spanish native, English C1 - Professional) with over 10 years of experience in call center environments, combining training, team leadership, and call quality assurance. Currently pursuing a Technical Degree in Web Development & Programming Languages with a focus on relational database management (MySQL), software development, and Java OOP.",
+                secProject: "Featured Project",
+                projTitle: "ControlPersonal – Relational Database System (MySQL)",
+                projMeta: "Academic Project | Relational Databases & SQL",
+                projBullets: [
+                    "Designed and implemented a normalized relational database in MySQL to manage personnel records.",
+                    "Configured unique and standard indexes, granular user permissions, subqueries, and views to ensure data integrity and efficient querying.",
+                    "Built stored functions, stored procedures, and delete-auditing triggers to automate processes and maintain an audit trail."
+                ],
+                projTags: ["MySQL", "SQL", "Relational Databases"],
+                secExp: "Work Experience",
+                exp1Title: "English Coach & Branch Advanced Team Lead",
+                exp1Meta: "E4CC (English for Call Centers) – Guatemala City | Aug 2021 – Present",
+                exp1Bullets: [
+                    "Prepare students to succeed in the bilingual job market, strengthening English communication skills and job readiness.",
+                    "Lead and support the Advanced team, organize job fairs with call centers, and cover branch academic coordination."
+                ],
+                exp2Title: "Customer Service Representative",
+                exp2Meta: "HCL Enterprise – Guatemala City (Remote) | Dec 2019 – Dec 2021",
+                exp2Bullets: [
+                    "Managed financial transactions, processed invoices, and maintained accurate accounting records."
+                ],
+                exp3Title: "Quality Analyst / Trainer / Recruitment",
+                exp3Meta: "Advanced Call Center Technologies (ACT) – Guatemala City | Sep 2016 – Mar 2018",
+                exp3Bullets: [
+                    "Conducted call quality evaluations and monitored agent performance to ensure adherence to service standards."
+                ],
+                exp4Title: "Team Leader",
+                exp4Meta: "TELUS Digital – Guatemala City | Sep 2014 – Sep 2016",
+                exp4Bullets: [
+                    "Managed a team of customer service representatives, monitoring daily performance and meeting productivity targets."
+                ],
+                exp5Title: "Clinical Psychology Intern | Social & Educational Settings",
+                exp5Meta: "PDH – Procuraduría de los Derechos Humanos | Jan 2014 – Dec 2014",
+                exp5Bullets: [
+                    "Supported case documentation, risk assessment, and accompaniment processes in sensitive contexts.",
+                    "Maintained strict confidentiality standards and adhered to institutional protocols."
+                ],
+                secEdu: "Education",
+                edu1Title: "Technical Degree in Web Development & Programming Languages",
+                edu1Meta: "Universidad Galileo – Guatemala City | Jan 2026 – In Progress",
+                edu1Desc: "Coursework focused on relational database management (MySQL), software development, and object-oriented programming (Java).",
+                edu2Title: "Bachelor’s Degree in Clinical Psychology",
+                edu2Meta: "Universidad Rafael Landívar – Guatemala City | 2014",
+                secCerts: "Licenses & Certifications",
+                certsList: [
+                    "<strong>Fundamentos de Bases de Datos con MySQL</strong> – INTECAP (Jun 2025) | ID: 0520-CTI-2025",
+                    "<strong>EF SET English Certificate 76/100 (C2 Proficient)</strong> – EF SET (Mar 2025)",
+                    "<strong>Approaches to Psycho-Oncology and Palliative Care from a Cognitive-Behavioral Perspective</strong> – Centro de Terapia Cognitiva BALANCE (Oct 2020)"
+                ],
+                secSkills: "Skills",
+                skillsList: [
+                    "MySQL", "SQL", "Relational Databases", "Java (OOP)", "HTML & CSS",
+                    "Quality Assurance (Call Monitoring)", "Coaching & Training", "Team Leadership",
+                    "English (C1 - Professional)", "Spanish (Native)"
+                ],
+                footerText: "© 2026 José Rodrigo Díaz Titus · Guatemala City"
+            },
+            es: {
+                pageTitle: "José Rodrigo Díaz Titus | Portafolio y CV",
+                headline: "Coach Bilingüe (C1 - Profesional) y Operaciones de Call Center | Transición a QA, Bases de Datos y Desarrollo Web | Psicólogo Clínico",
+                secAbout: "Sobre mí",
+                aboutText: "Profesional bilingüe (español nativo, inglés C1 - Profesional) con más de 10 años de experiencia en entornos de call center, combinando capacitación, liderazgo de equipos y aseguramiento de calidad en llamadas. Actualmente cursando el Técnico en Desarrollo Web y Lenguajes de Programación, con enfoque en gestión de bases de datos relacionales (MySQL), desarrollo de software y programación orientada a objetos en Java.",
+                secProject: "Proyecto destacado",
+                projTitle: "ControlPersonal – Sistema de Base de Datos Relacional (MySQL)",
+                projMeta: "Proyecto Académico | Bases de Datos Relacionales y SQL",
+                projBullets: [
+                    "Diseñé e implementé una base de datos relacional normalizada en MySQL para gestionar registros de personal.",
+                    "Configuré índices únicos y estándar, permisos granulares de usuario, subconsultas y vistas para garantizar la integridad de los datos y consultas eficientes.",
+                    "Desarrollé funciones almacenadas, procedimientos almacenados y triggers de auditoría ante eliminaciones para automatizar procesos y mantener un registro de auditoría."
+                ],
+                projTags: ["MySQL", "SQL", "Bases de datos relacionales"],
+                secExp: "Experiencia laboral",
+                exp1Title: "English Coach y Líder de Equipo Avanzado de Sucursal",
+                exp1Meta: "E4CC (English for Call Centers) – Ciudad de Guatemala | Ago 2021 – Actualidad",
+                exp1Bullets: [
+                    "Preparo a estudiantes para integrarse al mercado laboral bilingüe, fortaleciendo su comunicación en inglés y su preparación para procesos de selección.",
+                    "Lidero y apoyo al equipo avanzado, organizo ferias de empleo con call centers y cubro la coordinación académica de sucursal."
+                ],
+                exp2Title: "Representante de Servicio al Cliente",
+                exp2Meta: "HCL Enterprise – Ciudad de Guatemala (Remoto) | Dic 2019 – Dic 2021",
+                exp2Bullets: [
+                    "Gestioné transacciones financieras, procesé facturas y mantuve registros contables precisos."
+                ],
+                exp3Title: "Analista de Calidad / Capacitador / Reclutamiento",
+                exp3Meta: "Advanced Call Center Technologies (ACT) – Ciudad de Guatemala | Sep 2016 – Mar 2018",
+                exp3Bullets: [
+                    "Realicé evaluaciones de calidad de llamadas y monitoreé el desempeño de agentes para asegurar el cumplimiento de los estándares de servicio."
+                ],
+                exp4Title: "Team Leader",
+                exp4Meta: "TELUS Digital – Ciudad de Guatemala | Sep 2014 – Sep 2016",
+                exp4Bullets: [
+                    "Supervisé un equipo de representantes de servicio al cliente, monitoreando el desempeño diario y cumpliendo metas de productividad."
+                ],
+                exp5Title: "Practicante de Psicología Clínica | Ámbito Social y Educativo",
+                exp5Meta: "PDH – Procuraduría de los Derechos Humanos | Ene 2014 – Dic 2014",
+                exp5Bullets: [
+                    "Apoyé en documentación de casos, evaluación de riesgos y procesos de acompañamiento en contextos sensibles.",
+                    "Mantuve estrictos estándares de confidencialidad y apego a los protocolos institucionales."
+                ],
+                secEdu: "Educación",
+                edu1Title: "Técnico en Desarrollo Web y Lenguajes de Programación",
+                edu1Meta: "Universidad Galileo – Ciudad de Guatemala | Ene 2026 – En curso",
+                edu1Desc: "Formación enfocada en gestión de bases de datos relacionales (MySQL), desarrollo de software y programación orientada a objetos (Java).",
+                edu2Title: "Licenciatura en Psicología Clínica",
+                edu2Meta: "Universidad Rafael Landívar – Ciudad de Guatemala | 2014",
+                secCerts: "Licencias y certificaciones",
+                certsList: [
+                    "<strong>Fundamentos de Bases de Datos con MySQL</strong> – INTECAP (Jun 2025) | ID: 0520-CTI-2025",
+                    "<strong>EF SET English Certificate 76/100 (C2 Proficient)</strong> – EF SET (Mar 2025)",
+                    "<strong>Aproximaciones a la Psicooncología y Cuidados Paliativos desde un Abordaje Cognitivo Conductual</strong> – Centro de Terapia Cognitiva BALANCE (Oct 2020)"
+                ],
+                secSkills: "Aptitudes",
+                skillsList: [
+                    "MySQL", "SQL", "Bases de datos relacionales", "Java (POO)", "HTML y CSS",
+                    "Aseguramiento de calidad (Monitoreo de llamadas)", "Coaching y capacitación", "Liderazgo de equipos",
+                    "Inglés (C1 - Profesional)", "Español (Nativo)"
+                ],
+                footerText: "© 2026 José Rodrigo Díaz Titus · Ciudad de Guatemala"
+            }
+        };
+
+        function renderList(elementId, items, isHtml = false) {
+            const container = document.getElementById(elementId);
+            container.innerHTML = "";
+            items.forEach(text => {
+                const li = document.createElement("li");
+                if (isHtml) {
+                    li.innerHTML = text;
+                } else {
+                    li.textContent = text;
+                }
+                container.appendChild(li);
+            });
+        }
+
+        function renderTags(elementId, tags) {
+            const container = document.getElementById(elementId);
+            container.innerHTML = "";
+            tags.forEach(tagText => {
+                const span = document.createElement("span");
+                span.className = "tag";
+                span.textContent = tagText;
+                container.appendChild(span);
+            });
+        }
+
+        function setLanguage(lang) {
+            const data = translations[lang];
+            if (!data) return;
+
+            document.documentElement.lang = lang;
+            document.getElementById("page-title").textContent = data.pageTitle;
+            document.getElementById("headline").textContent = data.headline;
+
+            document.getElementById("sec-about").textContent = data.secAbout;
+            document.getElementById("about-text").textContent = data.aboutText;
+
+            document.getElementById("sec-project").textContent = data.secProject;
+            document.getElementById("proj-title").textContent = data.projTitle;
+            document.getElementById("proj-meta").textContent = data.projMeta;
+            renderList("proj-bullets", data.projBullets);
+            renderTags("proj-tags", data.projTags);
+
+            document.getElementById("sec-exp").textContent = data.secExp;
+            document.getElementById("exp1-title").textContent = data.exp1Title;
+            document.getElementById("exp1-meta").textContent = data.exp1Meta;
+            renderList("exp1-bullets", data.exp1Bullets);
+
+            document.getElementById("exp2-title").textContent = data.exp2Title;
+            document.getElementById("exp2-meta").textContent = data.exp2Meta;
+            renderList("exp2-bullets", data.exp2Bullets);
+
+            document.getElementById("exp3-title").textContent = data.exp3Title;
+            document.getElementById("exp3-meta").textContent = data.exp3Meta;
+            renderList("exp3-bullets", data.exp3Bullets);
+
+            document.getElementById("exp4-title").textContent = data.exp4Title;
+            document.getElementById("exp4-meta").textContent = data.exp4Meta;
+            renderList("exp4-bullets", data.exp4Bullets);
+
+            document.getElementById("exp5-title").textContent = data.exp5Title;
+            document.getElementById("exp5-meta").textContent = data.exp5Meta;
+            renderList("exp5-bullets", data.exp5Bullets);
+
+            document.getElementById("sec-edu").textContent = data.secEdu;
+            document.getElementById("edu1-title").textContent = data.edu1Title;
+            document.getElementById("edu1-meta").textContent = data.edu1Meta;
+            document.getElementById("edu1-desc").textContent = data.edu1Desc;
+            document.getElementById("edu2-title").textContent = data.edu2Title;
+            document.getElementById("edu2-meta").textContent = data.edu2Meta;
+
+            document.getElementById("sec-certs").textContent = data.secCerts;
+            renderList("certs-list", data.certsList, true);
+
+            document.getElementById("sec-skills").textContent = data.secSkills;
+            renderTags("skills-list", data.skillsList);
+
+            document.getElementById("footer-text").textContent = data.footerText;
+
+            document.getElementById("btn-en").classList.toggle("active", lang === "en");
+            document.getElementById("btn-es").classList.toggle("active", lang === "es");
+        }
+    </script>
+
 </body>
 </html>
